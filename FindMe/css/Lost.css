@@ -1,0 +1,190 @@
+/* ===================== LOST PAGE LAYOUT ===================== */
+.main {
+    flex-direction: column;
+    align-items: center;
+    animation: fadeUp 0.6s ease both;
+}
+
+/* ===================== BACK BUTTON ===================== */
+.back-btn {
+    align-self: flex-start;
+    background: rgba(255, 77, 141, 0.1);
+    border: 1px solid rgba(255, 77, 141, 0.3);
+    color: #ff4d8d;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    margin-bottom: 40px;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background: rgba(255, 77, 141, 0.2);
+    transform: translateX(-4px);
+}
+
+/* ===================== LOST HERO ===================== */
+.lost-hero {
+    text-align: center;
+    margin-bottom: 50px;
+    animation: fadeDown 0.6s ease both;
+}
+
+.lost-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(255,77,141,0.15), rgba(168,85,247,0.15));
+    border: 1px solid rgba(255, 77, 141, 0.3);
+    color: #ff4d8d;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+}
+
+.lost-title {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #2b2b2b;
+    margin-bottom: 10px;
+}
+
+.lost-title .highlight {
+    background: linear-gradient(90deg, #ff4d8d, #a855f7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.lost-subtitle {
+    color: #aaa;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+
+/* ===================== OPTIONS ===================== */
+.lost-options {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+    max-width: 560px;
+}
+
+/* OPTION CARD */
+.option-card {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 28px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1.5px solid transparent;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(12px);
+    overflow: hidden;
+    animation: fadeUp 0.6s ease both;
+}
+
+.option-card:nth-child(1) { animation-delay: 0.1s; border-color: rgba(255, 77, 141, 0.25); }
+.option-card:nth-child(2) { animation-delay: 0.2s; border-color: rgba(168, 85, 247, 0.25); }
+.option-card:nth-child(3) { animation-delay: 0.3s; border-color: rgba(255, 150, 77, 0.25); }
+
+/* GLOW */
+.option-glow {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    border-radius: 24px;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+}
+
+.option-item .option-glow  { background: linear-gradient(135deg, rgba(255,77,141,0.08), transparent); }
+.option-pet  .option-glow  { background: linear-gradient(135deg, rgba(168,85,247,0.08), transparent); }
+.option-child .option-glow { background: linear-gradient(135deg, rgba(255,150,77,0.08), transparent); }
+
+/* HOVER ITEM */
+.option-item:hover {
+    transform: translateX(12px) scale(1.02);
+    border-color: rgba(255, 77, 141, 0.5);
+    box-shadow: 0 16px 40px rgba(255, 77, 141, 0.18);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* HOVER PET */
+.option-pet:hover {
+    transform: translateX(12px) scale(1.02);
+    border-color: rgba(168, 85, 247, 0.5);
+    box-shadow: 0 16px 40px rgba(168, 85, 247, 0.18);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+/* HOVER CHILD */
+.option-child:hover {
+    transform: translateX(12px) scale(1.02);
+    border-color: rgba(255, 150, 77, 0.5);
+    box-shadow: 0 16px 40px rgba(255, 150, 77, 0.18);
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.option-item:hover  .option-glow,
+.option-pet:hover   .option-glow,
+.option-child:hover .option-glow { opacity: 1; }
+
+/* ICON */
+.option-icon {
+    font-size: 2.2rem;
+    width: 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+[13-04-2026 17:48] Kaito: .option-item  .option-icon { background: linear-gradient(135deg, #fff0f5, #ffe0f0); }
+.option-pet   .option-icon { background: linear-gradient(135deg, #f5e0ff, #ead6ff); }
+.option-child .option-icon { background: linear-gradient(135deg, #fff5e0, #ffe8cc); }
+
+.option-card:hover .option-icon {
+    transform: scale(1.15) rotate(-8deg);
+}
+
+/* TEXT */
+.option-text { flex: 1; }
+
+.option-text h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #2b2b2b;
+    margin-bottom: 4px;
+}
+
+.option-text p {
+    font-size: 0.78rem;
+    color: #aaa;
+}
+
+/* ARROW */
+.option-arrow {
+    font-size: 1.3rem;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.option-item  .option-arrow { color: #ff4d8d; }
+.option-pet   .option-arrow { color: #a855f7; }
+.option-child .option-arrow { color: #ff964d; }
+
+.option-card:hover .option-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
